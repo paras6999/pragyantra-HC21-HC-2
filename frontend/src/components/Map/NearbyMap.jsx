@@ -55,15 +55,30 @@ export default function NearbyMap({ docType = 'government_office' }) {
       const res = await fetch(`/api/nearby_centers?lat=${lat}&lng=${lng}&type=${docType}`)
       const data = await res.json()
       if (isStale()) return
-      if (!res.ok) throw new Error(data.details || data.error || 'API Error')
+      if (!res.ok) throw new Error(data.error || 'API Error')
       setCenters(data)
       setStatus('ready')
-    } catch (err) {
+    } catch {
       if (isStale()) return
       setStatus('error')
-      setErrorMsg(err.message || 'Could not fetch nearby centers. Please try again.')
+      // Raw errors (network, non-JSON reply) mean nothing to the person using the map
+      setErrorMsg("Couldn't find nearby centers right now. Please try again later.")
     }
   }
+
+  // Fallback that works without our API or location access. No coordinates in the
+  // URL: Google Maps resolves "near me" itself.
+  const searchLabel = docType === 'studio' ? 'photo studio' : docType.replace(/_/g, ' ')
+  const mapsSearchLink = (
+    <a
+      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${searchLabel} near me`)}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-block px-4 py-1.5 bg-[#1a3569] hover:bg-[#0d1f3c] text-white rounded text-xs font-bold transition"
+    >
+      Search Google Maps →
+    </a>
+  )
 
   // Handle Map Rendering
   useEffect(() => {
@@ -141,14 +156,24 @@ export default function NearbyMap({ docType = 'government_office' }) {
             <div className="bg-red-50 p-4 rounded-lg border border-red-200">
               <p className="text-red-700 font-semibold mb-1">⚠️ Error</p>
               <p className="text-red-600 text-sm max-w-xs mx-auto">{errorMsg}</p>
-              <button 
-                onClick={() => setAttempt(a => a + 1)} 
-                className="mt-3 px-4 py-1.5 bg-red-100 hover:bg-red-200 text-red-800 rounded text-xs font-bold transition"
-              >
-                Retry Location
-              </button>
+              <div className="mt-3 flex flex-wrap justify-center gap-2">
+                <button
+                  onClick={() => setAttempt(a => a + 1)}
+                  className="px-4 py-1.5 bg-red-100 hover:bg-red-200 text-red-800 rounded text-xs font-bold transition"
+                >
+                  Try Again
+                </button>
+                {mapsSearchLink}
+              </div>
             </div>
           )}
+        </div>
+      )}
+      {status === 'ready' && centers.length === 0 && (
+        // Leaflet panes go up to z-index 700, so sit above them
+        <div className="absolute bottom-6 left-3 right-3 z-[1000] bg-white p-3 rounded-lg border border-amber-300 shadow text-center">
+          <p className="text-[#1A2332] text-sm mb-2">No {searchLabel} found within 5 km in OpenStreetMap data.</p>
+          {mapsSearchLink}
         </div>
       )}
       <div ref={mapRef} style={{ width: '100%', height: '100%', minHeight: '300px', backgroundColor: '#f3f4f6' }} />
