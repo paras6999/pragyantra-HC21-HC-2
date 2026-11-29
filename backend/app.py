@@ -79,6 +79,9 @@ SYSTEM_PROMPT = (
     "government schemes in India. Answer questions about: government disability schemes, "
     "eligibility, required documents, application procedures, and nearby centers. "
     "Be empathetic, concise and helpful. Format lists with bullet points using '* '. "
+    "Never tell a person that they are or are not eligible. Scheme rules and amounts change: "
+    "do not state age, income or disability limits as certain, and ask the person to confirm "
+    "them on the official website. You are an independent service, not a government one. "
     "For questions unrelated to disability schemes, reply: "
     "'I can only help with disability schemes and related queries.'"
 )
@@ -149,14 +152,14 @@ def call_gemini_rest(user_message, history):
 FALLBACK_RESPONSES = [
     (["adip", "assistive device", "wheelchair", "hearing aid"],
      "**ADIP Scheme – Assistive Devices**\n\n"
-     "* Free/subsidised wheelchairs, hearing aids, white canes, Braille kits\n"
-     "* **Eligibility:** 40%+ disability, income < ₹2,40,000/yr\n"
-     "* **Apply:** https://disabilityaffairs.gov.in/"),
+     "* Rules and amounts change. **Confirm who can apply on the official site**\n"
+     "* Help with assistive devices such as wheelchairs and hearing aids\n"
+     "* **Official site:** https://adip.depwd.gov.in/"),
 
     (["udid", "unique disability", "disability id", "disability card"],
      "**UDID Card – Unique Disability Identity Card**\n\n"
-     "* Single card accepted for all government schemes nationwide\n"
-     "* **Eligibility:** Any PwD with 40%+ disability\n"
+     "* Rules and amounts change. **Confirm who can apply on the official site**\n"
+     "* An identity card for persons with disabilities\n"
      "* **Apply:** https://www.swavlambancard.gov.in/"),
 
     (["disability certificate", "certificate", "how to get cert"],
@@ -168,45 +171,39 @@ FALLBACK_RESPONSES = [
 
     (["scholarship", "education", "school", "college", "student", "study"],
      "**Education Schemes for PwD**\n\n"
-     "* **Pre-Matric:** Class 9-10, ₹700–₹1,100/month\n"
-     "* **Post-Matric:** Class 11+, up to ₹1,700/month\n"
-     "* **Top Class:** Full fee at IIT/IIM/AIIMS\n"
-     "* **National Fellowship:** PhD students, ₹31,000–₹35,000/month\n"
-     "* **Apply:** https://scholarships.gov.in/"),
+     "* Rules and amounts change. **Confirm who can apply on the official site**\n"
+     "* Pre-Matric, Post-Matric and Top Class scholarships, and the National Fellowship\n"
+     "* **Official site:** https://depwd.gov.in/scholarship"),
 
     (["pension", "financial", "money", "income support"],
      "**Financial / Pension Schemes**\n\n"
-     "* **IGNDPS:** ₹300/month central pension (BPL + severe disabled)\n"
-     "* **State Pension:** ₹400–₹1,500/month (varies by state)\n"
-     "* **NHFDC Loans:** Up to ₹30 lakh at 5% interest\n"
-     "* **Apply:** https://nsap.nic.in/"),
+     "* Rules and amounts change. **Confirm who can apply on the official site**\n"
+     "* Includes disability pensions (these vary by state) and concessional loans\n"
+     "* Ask your state social welfare department about pensions"),
 
     (["health", "insurance", "hospital", "medical", "niramaya", "ayushman"],
      "**Health Schemes for PwD**\n\n"
-     "* **Niramaya:** ₹1 lakh/year – autism, CP, intellectual disabilities\n"
-     "* **Ayushman Bharat PM-JAY:** ₹5 lakh/year cashless coverage\n"
-     "* **Apply:** https://pmjay.gov.in/ | https://thenationaltrust.gov.in/"),
+     "* Rules and amounts change. **Confirm who can apply on the official site**\n"
+     "* Includes Niramaya and Ayushman Bharat PM-JAY\n"
+     "* **Official sites:** https://thenationaltrust.gov.in/ | https://pmjay.gov.in/"),
 
     (["housing", "house", "home", "hostel", "awas", "accommodation"],
      "**Housing Schemes for PwD**\n\n"
-     "* **PM Awas Yojana:** Ground floor priority, disability-friendly construction\n"
-     "* Financial assistance up to ₹1.30 lakh\n"
-     "* **Eligibility:** 40%+ disability, income < ₹3 lakh\n"
-     "* **Apply:** https://pmayg.nic.in/"),
+     "* Rules and amounts change. **Confirm who can apply on the official site**\n"
+     "* PM Awas Yojana helps eligible households with housing\n"
+     "* **Official site:** https://pmayg.nic.in/"),
 
     (["employment", "job", "skill", "work", "training", "loan", "nhfdc"],
      "**Employment & Skill Schemes**\n\n"
-     "* **NHFDC Loans:** Up to ₹30 lakh at 5% interest for self-employment\n"
-     "* **NSTI Skill Training:** Free courses in 100+ trades, ₹1,500/month stipend\n"
-     "* **DDRS:** Free vocational training via NGOs\n"
-     "* **Apply:** https://www.nhfdc.nic.in/"),
+     "* Rules and amounts change. **Confirm who can apply on the official site**\n"
+     "* Includes skill training and concessional loans for self-employment\n"
+     "* **Official site:** https://depwd.gov.in/skill-development-of-pwds/"),
 
     (["railway", "train", "travel", "concession", "ticket"],
      "**Railway Concession for PwD**\n\n"
-     "* **75% off** on all train fares (+ 75% for one escort)\n"
-     "* Valid on all classes including AC\n"
-     "* Lower berth allotted on priority\n"
-     "* **Documents:** Disability Certificate + Aadhaar"),
+     "* Rules and amounts change. **Confirm who can apply on the official site**\n"
+     "* Concessions apply to certain categories only\n"
+     "* Check with Indian Railways before you book"),
 
     (["aadhaar", "aadhar", "aadharcard", "adhar", "adharcard", "aadharcard"],
      "**How to Get Aadhaar Card**\n\n"
@@ -226,14 +223,14 @@ def smart_fallback(user_message):
     return (
         "Namaste! I'm Sahayak — your guide to government disability schemes in India.\n\n"
         "I can help with:\n"
-        "* **ADIP Scheme** – Free assistive devices\n"
+        "* **ADIP Scheme** – Help with assistive devices\n"
         "* **UDID Card** – Disability identity card\n"
         "* **Scholarships** – Pre-Matric, Post-Matric, Top Class\n"
         "* **Disability Pension** – IGNDPS, State pension\n"
         "* **Health Insurance** – Niramaya, Ayushman Bharat\n"
         "* **Housing** – PM Awas Yojana priority\n"
         "* **Employment** – NHFDC loans, NSTI skill training\n"
-        "* **Railway Concession** – 75% off train tickets\n"
+        "* **Railway Concession** – Train fare concessions\n"
         "* **Disability Certificate** – How to get one\n"
         "* **Aadhaar Card** – How to enroll\n\n"
         "What would you like to know?"

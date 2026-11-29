@@ -1,4 +1,11 @@
+import { useApp } from '../../context/AppContext'
+
 const STATUS_CONFIG = {
+  check: {
+    labelKey: 'check_official',
+    icon:  '🔎',
+    badge: 'bg-blue-50 border-blue-300 text-blue-800',
+  },
   eligible: {
     label: 'Eligible',
     icon:  '✅',
@@ -17,13 +24,15 @@ const STATUS_CONFIG = {
 }
 
 export default function EligibilityBadge({ status, large = false }) {
-  const cfg = STATUS_CONFIG[status] || STATUS_CONFIG.not_eligible
+  const { t } = useApp()
+  // An unknown status must never read as a rejection
+  const cfg = STATUS_CONFIG[status] || STATUS_CONFIG.check
 
   return (
     <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border font-semibold
       ${cfg.badge} ${large ? 'text-sm px-4 py-1.5' : 'text-xs'}`}>
       <span>{cfg.icon}</span>
-      {cfg.label}
+      {cfg.labelKey ? t(cfg.labelKey) : cfg.label}
     </span>
   )
 }

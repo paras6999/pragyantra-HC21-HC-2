@@ -2,7 +2,12 @@
 Sahayak – Eligibility Engine
 Rule-based decision system that maps user profile + documents → scheme status.
 
+A decision is only made for schemes whose rules are marked "rules_verified": true
+after checking them against official sources (see docs/scheme-verification.md).
+Every other scheme gets "check": no decision, just the listed documents.
+
 Status types:
+  check       – rules not verified; the person must confirm on the official site
   eligible    – meets all criteria AND has all required documents
   grey_zone   – meets all criteria BUT is missing some documents
   not_eligible – fails at least one hard eligibility rule
@@ -50,6 +55,22 @@ def run_eligibility(user: dict, schemes: list) -> dict:
 
         rules: dict[str, Any] = scheme.get("eligibility_rules", {})
         required_doc_keys: list[str] = scheme.get("required_documents_keys", [])
+
+        # Unverified rules must never turn someone away (or promise them anything)
+        if scheme.get("rules_verified") is not True:
+            results.append({
+                "scheme_id":   scheme["id"],
+                "scheme_name": scheme["name"],
+                "category":    scheme.get("category", "other"),
+                "description": scheme.get("description", ""),
+                "benefits":    scheme.get("benefits", []),
+                "apply_url":   scheme.get("apply_url", ""),
+                "status":      "check",
+                "reason":      None,
+                "check_note":  scheme.get("check_note"),
+                "missing_docs": [k for k in required_doc_keys if not docs.get(k, False)],
+            })
+            continue
 
         not_eligible_reason = None
 
@@ -128,7 +149,11 @@ def run_eligibility(user: dict, schemes: list) -> dict:
     grey_zone   = [r for r in results if r["status"] == "grey_zone"]
     not_eligible = [r for r in results if r["status"] == "not_eligible"]
 
+    check = [r for r in results if r["status"] == "check"]
+
     return {
+        "check":           check,
+        "check_count":     len(check),
         "eligible":        eligible,
         "grey_zone":       grey_zone,
         "not_eligible":    not_eligible,

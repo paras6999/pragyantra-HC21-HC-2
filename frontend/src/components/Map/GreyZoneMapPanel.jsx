@@ -43,11 +43,11 @@ export default function GreyZoneMapPanel({ missingDocs = [] }) {
 
       <div className="flex items-center gap-2 mb-4 mt-1">
         <span className="text-xl">🟡</span>
-        <h3 className="text-lg font-bold text-[#1a3569]">Missing Documents Action Plan</h3>
+        <h3 className="text-lg font-bold text-[#1a3569]">Document Action Plan</h3>
       </div>
       
       <p className="text-sm text-[#5C6B7A] mb-5">
-        You need these documents to become eligible. Select a document to see where to get it nearby.
+        These documents are listed for the schemes shown. Confirm what you need on each official site. Select a document to see where to get it.
       </p>
 
       {/* Doc Selector Tabs */}

@@ -17,8 +17,6 @@ const SORT_OPTIONS = [
   { value: 'default',      label: 'Default'         },
   { value: 'name_asc',     label: 'Name A–Z'        },
   { value: 'name_desc',    label: 'Name Z–A'        },
-  { value: 'income_asc',   label: 'Income Limit ↑'  },
-  { value: 'income_desc',  label: 'Income Limit ↓'  },
 ]
 
 function sortSchemes(schemes, sortBy) {
@@ -26,8 +24,6 @@ function sortSchemes(schemes, sortBy) {
   switch (sortBy) {
     case 'name_asc':    return arr.sort((a, b) => a.name.localeCompare(b.name))
     case 'name_desc':   return arr.sort((a, b) => b.name.localeCompare(a.name))
-    case 'income_asc':  return arr.sort((a, b) => (a.eligibility_rules?.max_income ?? Infinity) - (b.eligibility_rules?.max_income ?? Infinity))
-    case 'income_desc': return arr.sort((a, b) => (b.eligibility_rules?.max_income ?? Number.MAX_SAFE_INTEGER) - (a.eligibility_rules?.max_income ?? Number.MAX_SAFE_INTEGER))
     default:            return arr
   }
 }
@@ -125,9 +121,13 @@ export default function SchemesPage() {
             onClick={handleCheckEligibility}
             className="bg-white text-[#1a3569] font-bold px-6 py-3 rounded-md text-sm hover:shadow-lg hover:scale-105 transition-all"
           >
-            ✅ Check My Eligibility for {meta.label}
+            📋 Document checklist for {meta.label}
           </button>
         </div>
+
+        <p role="note" className="mb-4 px-4 py-3 rounded-lg bg-amber-50 border border-amber-300 text-amber-800 text-sm">
+          {t('rules_unverified')}
+        </p>
 
         {/* Search + Sort */}
         <div className="flex flex-col sm:flex-row gap-3 mb-6 animate-slide-in-up" style={{ animationDelay: '80ms' }}>
@@ -174,9 +174,6 @@ export default function SchemesPage() {
           <div className="space-y-4">
             {displayed.map((scheme, i) => {
               const isOpen       = expanded[scheme.id]
-              const maxIncome    = scheme.eligibility_rules?.max_income
-              const minDisab     = scheme.eligibility_rules?.min_disability_percent
-              const ageRange     = scheme.eligibility_rules?.age_range
 
               return (
                 <div
@@ -205,20 +202,14 @@ export default function SchemesPage() {
                       )}
                     </div>
 
-                    {/* Eligibility tags */}
-                    <div className="flex flex-wrap gap-2 mb-3">
-                      {minDisab != null && (
-                        <span className="info-tag">♿ {minDisab}%+ disability</span>
-                      )}
-                      {maxIncome != null ? (
-                        <span className="info-tag">💰 Income ≤ ₹{maxIncome.toLocaleString('en-IN')}</span>
-                      ) : (
-                        <span className="info-tag">💰 No income limit</span>
-                      )}
-                      {ageRange && (
-                        <span className="info-tag">👤 Age {ageRange[0]}–{ageRange[1]}</span>
-                      )}
+                    <div className="mb-3">
+                      <span className="info-tag">🔎 {t('check_official')}</span>
                     </div>
+                    {scheme.check_note && (
+                      <p role="note" className="mb-3 px-3 py-2 rounded-lg bg-amber-50 border border-amber-300 text-amber-800 text-xs">
+                        ⚠ {scheme.check_note}
+                      </p>
+                    )}
 
                     {/* Description */}
                     <p className={`text-gov-muted text-sm leading-relaxed ${isOpen ? '' : 'line-clamp-2'}`}>
@@ -267,7 +258,7 @@ export default function SchemesPage() {
                         onClick={handleCheckEligibility}
                         className="ml-auto gov-btn-primary px-5 py-2 text-sm rounded-md"
                       >
-                        Check Eligibility →
+                        Document checklist →
                       </button>
                     </div>
                   </div>
@@ -281,13 +272,13 @@ export default function SchemesPage() {
         {!loading && displayed.length > 0 && (
           <div className="mt-8 bg-[#1a3569] rounded-lg p-6 text-white text-center animate-slide-in-up">
             <p className="text-white/80 text-sm mb-4">
-              Want to know which of these {displayed.length} schemes you qualify for?
+              Want a document checklist for these {displayed.length} schemes?
             </p>
             <button
               onClick={handleCheckEligibility}
               className="gov-btn-saffron px-8 py-3 text-sm rounded-md"
             >
-              ✅ Check My Eligibility Now →
+              📋 Build My Checklist →
             </button>
           </div>
         )}
