@@ -34,6 +34,7 @@ export default function WizardPage() {
       age:                Number(formData.age),
       income:             Number(formData.income),
       disability_percent: formData.has_disability_cert ? Number(formData.disability_percent) : 0,
+      disability_type:    formData.disability_type,
       documents: {
         passport_photo:           formData.passport_photo,
         bank_account:             formData.bank_account,
@@ -135,13 +136,13 @@ export default function WizardPage() {
       <div className="flex-1 flex items-start justify-center px-4 py-8">
         <div className="w-full max-w-2xl">
 
-          {/* Official notice box */}
+          {/* Notice box */}
           <div className="bg-[#DCFCE7] border border-[#86efac] rounded-lg px-4 py-3 mb-5 flex items-start gap-3">
             <span className="text-[#138808] text-xl mt-0.5">ℹ️</span>
             <div>
-              <p className="text-[#15803d] text-xs font-semibold">Government Eligibility Assessment</p>
+              <p className="text-[#15803d] text-xs font-semibold">{t('independent_notice')}</p>
               <p className="text-[#166534] text-xs mt-0.5">
-                Under the Rights of Persons with Disabilities Act, 2016 · Ministry of Social Justice &amp; Empowerment
+                {t('rules_unverified')}
               </p>
             </div>
           </div>
@@ -175,7 +176,7 @@ export default function WizardPage() {
 
       {/* Footer */}
       <footer className="bg-[#0d1f3c] text-white/40 py-3 px-4 text-center text-xs">
-        © 2025 Sahayak · Government of India · Ministry of Social Justice &amp; Empowerment
+        © 2025 Sahayak · {t('independent_notice')}
       </footer>
     </div>
   )

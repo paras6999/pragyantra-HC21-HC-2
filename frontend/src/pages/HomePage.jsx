@@ -104,13 +104,13 @@ export default function HomePage() {
 
           {/* Left — Logo + Title */}
           <div className="flex items-center gap-4">
-            {/* National Emblem placeholder */}
+            {/* App logo */}
             <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-md flex-shrink-0">
-              <span className="text-3xl">🇮🇳</span>
+              <span className="text-3xl">♿</span>
             </div>
             <div>
               <p className="text-white/70 text-xs font-medium tracking-wide uppercase">
-                Government of India &nbsp;|&nbsp; Ministry of Social Justice &amp; Empowerment
+                {t('independent_notice')}
               </p>
               <h1 className="text-white text-xl md:text-2xl font-bold tracking-tight leading-tight">
                 Sahayak — Disability Scheme Navigator
@@ -151,10 +151,10 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 md:px-10 py-12 md:py-16 relative">
           <div className="grid md:grid-cols-2 gap-8 items-center">
             <div className="animate-slide-in-up">
-              {/* Official badge */}
+              {/* Hero badge */}
               <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded px-3 py-1.5 text-xs font-semibold mb-5">
                 <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-                RPwD Act 2016 — 21 Categories of Disability Covered
+                Help finding disability schemes in India
               </div>
 
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-black leading-tight mb-4">
@@ -186,7 +186,7 @@ export default function HomePage() {
             <div className="animate-slide-in-up grid grid-cols-2 gap-4" style={{ animationDelay: '120ms' }}>
               {[
                 { icon: '📋', value: '20+', label: 'Government Schemes', color: '#FF6600' },
-                { icon: '♿', value: '21',  label: 'Disability Categories', color: '#138808' },
+                { icon: '♿', value: '10',  label: 'Disability Types Checked', color: '#138808' },
                 { icon: '🗣️', value: '3',   label: 'Languages Supported', color: '#FF6600' },
                 { icon: '🆓', value: '100%', label: 'Free Service', color: '#138808' },
               ].map(stat => (
@@ -205,13 +205,10 @@ export default function HomePage() {
       <div className="bg-[#DCFCE7] border-y border-[#86efac]">
         <div className="max-w-7xl mx-auto px-4 md:px-10 py-3 flex flex-wrap items-center gap-x-8 gap-y-2">
           <span className="text-[#15803d] text-sm font-semibold flex items-center gap-2">
-            <span className="text-base">✅</span> Right of Persons with Disabilities Act, 2016
+            <span className="text-base">ℹ️</span> {t('independent_notice')}
           </span>
           <span className="text-[#15803d] text-sm flex items-center gap-2">
-            <span>🏛️</span> Ministry of Social Justice &amp; Empowerment
-          </span>
-          <span className="text-[#15803d] text-sm flex items-center gap-2">
-            <span>💳</span> Direct Benefit Transfer (DBT) enabled
+            <span>🔎</span> {t('rules_unverified')}
           </span>
         </div>
       </div>
@@ -308,9 +305,9 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-3 gap-6 mb-6 text-sm">
             <div>
-              <h4 className="text-white font-bold mb-2 flex items-center gap-2"><span>🇮🇳</span> Sahayak Portal</h4>
+              <h4 className="text-white font-bold mb-2 flex items-center gap-2"><span>♿</span> Sahayak</h4>
               <p className="text-xs leading-relaxed">
-                A digital initiative to help Persons with Disabilities discover and access government welfare schemes under the RPwD Act, 2016.
+                An independent project to help Persons with Disabilities discover and access government welfare schemes under the RPwD Act, 2016.
               </p>
             </div>
             <div>
@@ -333,8 +330,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="border-t border-white/10 pt-4 text-center text-xs">
-            © 2025 Sahayak · Government of India · Ministry of Social Justice &amp; Empowerment ·
-            Data sourced from DEPwD, National Trust, UGC &amp; Ministry of Skill Development
+            © 2025 Sahayak · {t('independent_notice')}
           </div>
         </div>
       </footer>

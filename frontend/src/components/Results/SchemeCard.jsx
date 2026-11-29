@@ -117,7 +117,7 @@ export default function SchemeCard({ scheme, onGetGuidance, index = 0 }) {
             {scheme.apply_url && scheme.status !== 'eligible' && (
               <a href={scheme.apply_url} target="_blank" rel="noreferrer"
                 className="inline-block mt-2 text-[#1a3569] hover:text-[#FF6600] text-xs font-semibold underline">
-                Official scheme page →
+                Scheme website →
               </a>
             )}
           </div>

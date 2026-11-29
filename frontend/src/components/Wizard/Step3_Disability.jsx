@@ -1,12 +1,35 @@
+import { useState } from 'react'
 import { useApp } from '../../context/AppContext'
 import ToggleSwitch from '../shared/ToggleSwitch'
 import VoiceButton  from '../Voice/VoiceButton'
 import parseYesNo   from '../Voice/parseYesNo'
 
+// Values match allowed_disability_types in backend/schemes.json.
+// "other" skips the type check, so unlisted conditions are never rejected by it.
+const DISABILITY_TYPES = [
+  'locomotor',
+  'visual',
+  'hearing',
+  'speech',
+  'intellectual',
+  'autism',
+  'cerebral_palsy',
+  'specific_learning_disability',
+  'mental_illness',
+  'multiple_disabilities',
+  'other',
+]
+
 export default function Step3_Disability({ onNext, onBack }) {
   const { formData, updateFormData, t } = useApp()
 
   const pct = Number(formData.disability_percent) || 0
+  const [showTypeError, setShowTypeError] = useState(false)
+
+  const handleNext = () => {
+    if (!formData.disability_type) { setShowTypeError(true); return }
+    onNext()
+  }
 
   const handleVoice = (transcript) => {
     const answer = parseYesNo(transcript)
@@ -28,6 +51,29 @@ export default function Step3_Disability({ onNext, onBack }) {
           <p className="text-[#5C6B7A] mt-0.5 text-sm">{t('step3_subtitle')}</p>
         </div>
         <VoiceButton onResult={handleVoice} compact />
+      </div>
+
+      {/* Disability type */}
+      <div>
+        <label htmlFor="disability_type" className="block text-[#1a3569] text-xs font-semibold mb-1.5 uppercase tracking-wide">
+          {t('disability_type_label')} <span className="text-[#FF6600]">*</span>
+        </label>
+        <select
+          id="disability_type"
+          value={formData.disability_type}
+          onChange={e => { updateFormData({ disability_type: e.target.value }); setShowTypeError(false) }}
+          aria-required="true"
+          aria-invalid={showTypeError}
+          aria-describedby="disability_type_help"
+          className="gov-input w-full cursor-pointer"
+        >
+          <option value="">{t('disability_type_placeholder')}</option>
+          {DISABILITY_TYPES.map(type => (
+            <option key={type} value={type}>{t(`dtype_${type}`)}</option>
+          ))}
+        </select>
+        <p id="disability_type_help" className="text-[#5C6B7A] text-xs mt-1">{t('disability_type_desc')}</p>
+        {showTypeError && <p role="alert" className="text-red-600 text-xs mt-1">⚠ {t('disability_type_required')}</p>}
       </div>
 
       {/* Has disability cert toggle */}
@@ -116,7 +162,7 @@ export default function Step3_Disability({ onNext, onBack }) {
         <button onClick={onBack} className="gov-btn-secondary flex-1 py-3 rounded-md text-sm">
           {t('back')}
         </button>
-        <button onClick={onNext} className="gov-btn-primary flex-[2] py-3 rounded-md text-sm">
+        <button onClick={handleNext} className="gov-btn-primary flex-[2] py-3 rounded-md text-sm">
           {t('next')}
         </button>
       </div>

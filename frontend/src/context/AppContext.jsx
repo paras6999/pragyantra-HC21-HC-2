@@ -16,6 +16,7 @@ const initialForm = {
   /* Step 3 – disability */
   has_disability_cert: false,
   disability_percent: 0,
+  disability_type: '',
   /* Step 4 – category docs */
   aadhaar_card: false,
   income_certificate: false,
