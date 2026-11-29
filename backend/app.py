@@ -370,19 +370,17 @@ def nearby_centers():
     ({query_node}(around:5000,{lat},{lng}););
     out center 10;
     """
+    # Never invent locations: people may travel to whatever is shown here
     try:
-        res     = requests.post("http://overpass-api.de/api/interpreter",
-                                data={"data": overpass_query},
-                                headers={"User-Agent": "Sahayak/1.0"}, timeout=10)
-        
-        try:
-            data = res.json()
-        except ValueError:
-            # Overpass API rate limited or returned HTML. Use mock data for demo.
-            return jsonify([
-                {"id": 1, "name": f"Government {center_type.replace('_',' ').title()} (Demo)", "address": "Sector 1, City Center", "lat": lat + 0.005, "lng": lng + 0.005, "type": center_type},
-                {"id": 2, "name": "Local Help Desk (Demo)", "address": "Market Road", "lat": lat - 0.008, "lng": lng - 0.002, "type": center_type}
-            ])
+        # 8s leaves room to reply before the serverless function times out
+        res = requests.post("https://overpass-api.de/api/interpreter",
+                            data={"data": overpass_query},
+                            headers={"User-Agent": "Sahayak/1.0"}, timeout=8)
+        res.raise_for_status()
+        data = res.json()
+        # Overpass reports its own query timeouts as a 200 with a "remark"
+        if data.get("remark") and not data.get("elements"):
+            raise ValueError(data["remark"])
 
         centers = []
         for el in data.get("elements", []):
@@ -394,17 +392,12 @@ def nearby_centers():
                 "lng":     el.get("lon"),
                 "type":    center_type,
             })
-        
-        # If no centers found, return mock data anyway so the map isn't empty
-        if not centers:
-            return jsonify([
-                {"id": 1, "name": f"Government {center_type.replace('_',' ').title()} (Demo)", "address": "Sector 1, City Center", "lat": lat + 0.005, "lng": lng + 0.005, "type": center_type},
-                {"id": 2, "name": "Local Help Desk (Demo)", "address": "Market Road", "lat": lat - 0.008, "lng": lng - 0.002, "type": center_type}
-            ])
-            
+
         return jsonify(centers)
     except Exception as e:
-        return jsonify({"error": "Map API failed", "details": str(e)}), 500
+        # Log the cause, but don't send internal error text to visitors
+        print(f"Nearby centers lookup failed: {e}")
+        return jsonify({"error": "Couldn't find nearby centers right now. Please try again later."}), 503
 
 
 if __name__ == "__main__":
