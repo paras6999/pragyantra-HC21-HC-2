@@ -97,7 +97,7 @@ export default function ResultsPage() {
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 md:px-8 py-8 space-y-6 flex-1">
+      <div className="w-full max-w-4xl mx-auto px-4 md:px-8 py-8 space-y-6 flex-1">
 
         {/* Page title */}
         <div className="animate-slide-in-up">
@@ -108,6 +108,12 @@ export default function ResultsPage() {
             </h1>
           </div>
           <p className="text-[#5C6B7A] text-sm ml-5">{t('results_subtitle')}</p>
+        </div>
+
+        {/* What these results do and don't check */}
+        <div role="note" className="bg-amber-50 border border-amber-300 rounded-lg px-4 py-3 text-amber-800 text-sm space-y-1">
+          <p>{t('rules_unverified')}</p>
+          {formData.disability_type === 'other' && <p className="font-semibold">{t('type_unchecked')}</p>}
         </div>
 
         {/* Score card */}
@@ -173,7 +179,7 @@ export default function ResultsPage() {
         <div className="bg-[#EEF2FF] border border-blue-200 rounded-lg p-5 flex items-start gap-4 animate-slide-in-up">
           <span className="text-3xl">💡</span>
           <div>
-            <p className="text-[#1a3569] font-bold text-sm">Official Scheme Recommendation</p>
+            <p className="text-[#1a3569] font-bold text-sm">Suggested next step</p>
             <p className="text-[#5C6B7A] text-xs mt-1 leading-relaxed">
               {recommended.length > 0 && (
                 <>
@@ -205,7 +211,7 @@ export default function ResultsPage() {
 
       {/* Footer */}
       <footer className="bg-[#0d1f3c] text-white/40 py-3 px-4 text-center text-xs">
-        © 2025 Sahayak · Government of India · Ministry of Social Justice &amp; Empowerment
+        © 2025 Sahayak · {t('independent_notice')}
       </footer>
 
       {/* Document Guidance Panel */}

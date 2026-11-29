@@ -35,7 +35,7 @@ function sortSchemes(schemes, sortBy) {
 export default function SchemesPage() {
   const navigate      = useNavigate()
   const { categoryId } = useParams()
-  const { setSelectedCategory, resetWizard } = useApp()
+  const { setSelectedCategory, resetWizard, t } = useApp()
 
   const [schemes, setSchemes]         = useState([])
   const [loading, setLoading]         = useState(true)
@@ -88,10 +88,10 @@ export default function SchemesPage() {
         <div className="max-w-7xl mx-auto px-4 md:px-10 py-4 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <button onClick={() => navigate('/')} className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-2xl shadow flex-shrink-0">
-              🇮🇳
+              ♿
             </button>
             <div>
-              <p className="text-white/60 text-xs">Ministry of Social Justice &amp; Empowerment</p>
+              <p className="text-white/60 text-xs">{t('independent_notice')}</p>
               <h1 className="text-white text-lg font-bold">Sahayak — Disability Scheme Navigator</h1>
             </div>
           </div>
@@ -295,7 +295,7 @@ export default function SchemesPage() {
 
       {/* Footer */}
       <footer className="bg-[#0d1f3c] text-white/50 py-4 px-4 text-center text-xs mt-8">
-        © 2025 Sahayak · Government of India · Ministry of Social Justice &amp; Empowerment
+        © 2025 Sahayak · {t('independent_notice')}
       </footer>
     </div>
   )

@@ -10,6 +10,15 @@ Status types:
 
 from typing import Any
 
+# Types that appear in schemes.json. Anything else ("other", blank) is not checked,
+# because the data can't say whether a scheme covers it.
+DISABILITY_TYPE_LABELS = {
+    "locomotor": "locomotor", "visual": "visual", "hearing": "hearing", "speech": "speech",
+    "intellectual": "intellectual", "autism": "autism", "cerebral_palsy": "cerebral palsy",
+    "specific_learning_disability": "specific learning disability",
+    "mental_illness": "mental illness", "multiple_disabilities": "multiple disabilities",
+}
+
 
 def run_eligibility(user: dict, schemes: list) -> dict:
     """
@@ -17,6 +26,7 @@ def run_eligibility(user: dict, schemes: list) -> dict:
     ----------
     user : dict
         Keys: age (int), income (int), disability_percent (int),
+              disability_type (str, optional),
               documents (dict of str → bool)
     schemes : list
         Loaded from schemes.json
@@ -28,6 +38,7 @@ def run_eligibility(user: dict, schemes: list) -> dict:
     age = int(user.get("age", 0))
     income = int(user.get("income", 0))
     disability_pct = int(user.get("disability_percent", 0))
+    disability_type = str(user.get("disability_type") or "")
     docs: dict[str, bool] = user.get("documents", {})
     selected_category = user.get("selected_category", "all")
 
@@ -48,6 +59,16 @@ def run_eligibility(user: dict, schemes: list) -> dict:
             not_eligible_reason = (
                 f"Your disability ({disability_pct}%) is below the "
                 f"minimum required {min_disability}% for this scheme."
+            )
+
+        # ── Disability type check ───────────────────────────────────────────
+        allowed_types = rules.get("allowed_disability_types")
+        if (not not_eligible_reason and allowed_types
+                and disability_type in DISABILITY_TYPE_LABELS
+                and disability_type not in allowed_types):
+            not_eligible_reason = (
+                f"Our current data does not list {DISABILITY_TYPE_LABELS[disability_type]} "
+                "for this scheme. Please confirm on the scheme website."
             )
 
         # ── 2. Income check ─────────────────────────────────────────────────

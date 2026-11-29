@@ -118,7 +118,7 @@ export default function ChatbotWidget() {
               <h3 className="font-bold text-white leading-tight text-sm">Sahayak AI Assistant</h3>
               <p className="text-white/60 text-xs flex items-center gap-1">
                 <span className="w-1.5 h-1.5 rounded-full bg-green-400 inline-block animate-pulse" />
-                Ministry of Social Justice &amp; Empowerment
+                Independent · Not a government service
               </p>
             </div>
           </div>
