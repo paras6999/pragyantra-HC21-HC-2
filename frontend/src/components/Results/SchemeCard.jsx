@@ -4,6 +4,7 @@ import { useApp } from '../../context/AppContext'
 import TTSButton from '../Voice/TTSButton'
 
 const STATUS_STYLE = {
+  check:        { border: 'border-blue-200',   bg: 'bg-blue-50',   strip: 'bg-[#1a3569]' },
   eligible:     { border: 'border-green-200',  bg: 'bg-green-50',  strip: 'bg-[#138808]' },
   grey_zone:    { border: 'border-amber-200',  bg: 'bg-amber-50',  strip: 'bg-amber-500' },
   not_eligible: { border: 'border-red-200',    bg: 'bg-red-50',    strip: 'bg-red-500'   },
@@ -18,7 +19,7 @@ export default function SchemeCard({ scheme, onGetGuidance, index = 0 }) {
   const [expanded, setExpanded] = useState(false)
   const { t } = useApp()
 
-  const style = STATUS_STYLE[scheme.status] || STATUS_STYLE.not_eligible
+  const style = STATUS_STYLE[scheme.status] || STATUS_STYLE.check
 
   return (
     <div
@@ -60,6 +61,21 @@ export default function SchemeCard({ scheme, onGetGuidance, index = 0 }) {
           </div>
         </div>
 
+        {scheme.check_note && (
+          <p role="note" className="mt-3 px-3 py-2.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-800 text-xs leading-relaxed">
+            ⚠ {scheme.check_note}
+          </p>
+        )}
+
+        {/* The badge says to check, so keep the link in view */}
+        {scheme.status === 'check' && scheme.apply_url && (
+          <a href={scheme.apply_url} target="_blank" rel="noreferrer"
+            aria-label={`Scheme website for ${scheme.scheme_name}`}
+            className="inline-block mt-3 text-[#1a3569] hover:text-[#FF6600] text-xs font-semibold underline">
+            Scheme website →
+          </a>
+        )}
+
         {/* Not eligible reason */}
         {scheme.status === 'not_eligible' && scheme.reason && (
           <div className="mt-3 flex items-start gap-2 px-3 py-2.5 rounded-lg bg-red-50 border border-red-100">
@@ -71,7 +87,7 @@ export default function SchemeCard({ scheme, onGetGuidance, index = 0 }) {
         {/* Missing docs */}
         {scheme.missing_docs?.length > 0 && (
           <div className="mt-3">
-            <p className="text-amber-700 text-xs font-semibold mb-2">📂 {t('missing_docs')}:</p>
+            <p className="text-amber-700 text-xs font-semibold mb-2">📂 {t(scheme.status === 'check' ? 'docs_to_prepare' : 'missing_docs')}:</p>
             <div className="flex flex-wrap gap-1.5">
               {scheme.missing_docs.map(doc => (
                 <button
@@ -114,7 +130,7 @@ export default function SchemeCard({ scheme, onGetGuidance, index = 0 }) {
                 ))}
               </ul>
             )}
-            {scheme.apply_url && scheme.status !== 'eligible' && (
+            {scheme.apply_url && !['eligible', 'check'].includes(scheme.status) && (
               <a href={scheme.apply_url} target="_blank" rel="noreferrer"
                 className="inline-block mt-2 text-[#1a3569] hover:text-[#FF6600] text-xs font-semibold underline">
                 Scheme website →

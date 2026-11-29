@@ -2,7 +2,8 @@ import { useApp } from '../../context/AppContext'
 
 export default function EligibilityScore({ results }) {
   const { t } = useApp()
-  const { eligible_count, grey_zone_count, total, eligible, grey_zone } = results
+  const { eligible_count, grey_zone_count, eligible, grey_zone, check_count = 0 } = results
+  const total = results.total - check_count // only schemes we could actually judge
 
   const eligiblePct = total ? Math.round((eligible_count / total) * 100) : 0
   const notEligible = total - eligible_count - grey_zone_count

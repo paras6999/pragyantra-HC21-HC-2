@@ -26,7 +26,7 @@ export default function ResultsPage() {
         <div className="gov-card p-10 text-center max-w-md mx-auto">
           <div className="text-5xl mb-4">📋</div>
           <p className="text-[#1a3569] text-lg font-bold mb-2">No Results Yet</p>
-          <p className="text-[#5C6B7A] text-sm mb-6">Please complete the eligibility wizard first.</p>
+          <p className="text-[#5C6B7A] text-sm mb-6">Please complete the wizard first.</p>
           <button onClick={() => navigate('/wizard')} className="gov-btn-primary px-8 py-3 rounded-md text-sm">
             Go to Wizard →
           </button>
@@ -35,13 +35,12 @@ export default function ResultsPage() {
     )
   }
 
-  const { eligible, grey_zone, not_eligible, total } = results
-
-  // Only recommend schemes this user can actually get
-  const recommended = [...eligible, ...grey_zone].slice(0, 2).map(s => s.scheme_name)
+  const { eligible, grey_zone, not_eligible, total, check = [] } = results
+  // Eligible / not eligible views only make sense once some schemes are verified
+  const decidedCount = total - check.length
 
   const FILTERED = {
-    all:          [...eligible, ...grey_zone, ...not_eligible],
+    all:          [...eligible, ...grey_zone, ...check, ...not_eligible],
     eligible,
     grey_zone,
     not_eligible,
@@ -78,7 +77,7 @@ export default function ResultsPage() {
           </button>
           <button onClick={() => navigate('/')} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <div className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-lg">♿</div>
-            <span className="text-white font-bold text-sm hidden sm:block">{t('app_name')} — Eligibility Report</span>
+            <span className="text-white font-bold text-sm hidden sm:block">{t('app_name')} — {t('results_title')}</span>
           </button>
           <button onClick={() => navigate('/')} className="text-white/80 hover:text-white text-sm border border-white/20 rounded px-3 py-1.5 transition-colors">
             🏠 Home
@@ -93,7 +92,7 @@ export default function ResultsPage() {
           <span>›</span>
           <button onClick={() => { resetWizard(); navigate('/wizard') }} className="hover:underline opacity-90">Wizard</button>
           <span>›</span>
-          <span className="font-semibold">Your Eligibility Report</span>
+          <span className="font-semibold">{t('results_title')}</span>
         </div>
       </div>
 
@@ -104,7 +103,7 @@ export default function ResultsPage() {
           <div className="flex items-center gap-3 mb-1">
             <div className="h-8 w-1.5 rounded-full bg-[#FF6600]" />
             <h1 className="text-2xl md:text-3xl font-black text-[#1a3569]">
-              {formData.firstName ? `${formData.firstName}'s ` : ''}{t('results_title')}
+              {formData.firstName ? `${formData.firstName} — ` : ''}{t('results_title')}
             </h1>
           </div>
           <p className="text-[#5C6B7A] text-sm ml-5">{t('results_subtitle')}</p>
@@ -113,41 +112,50 @@ export default function ResultsPage() {
         {/* What these results do and don't check */}
         <div role="note" className="bg-amber-50 border border-amber-300 rounded-lg px-4 py-3 text-amber-800 text-sm space-y-1">
           <p>{t('rules_unverified')}</p>
-          {formData.disability_type === 'other' && <p className="font-semibold">{t('type_unchecked')}</p>}
+          {decidedCount > 0 && formData.disability_type === 'other' && <p className="font-semibold">{t('type_unchecked')}</p>}
         </div>
 
-        {/* Score card */}
-        <div className="animate-slide-in-up" style={{ animationDelay: '80ms' }}>
-          <EligibilityScore results={results} />
-        </div>
+        {decidedCount === 0 ? (
+          <div className="gov-card p-6 animate-slide-in-up">
+            <p className="text-[#1a3569] text-3xl font-black">{total}</p>
+            <p className="text-[#1a3569] font-semibold text-sm mt-1">{t('check_summary')}</p>
+            <p className="text-[#5C6B7A] text-sm mt-2">{t('check_summary_help')}</p>
+          </div>
+        ) : (
+          <>
+            {/* Score card */}
+            <div className="animate-slide-in-up" style={{ animationDelay: '80ms' }}>
+              <EligibilityScore results={results} />
+            </div>
 
-        {/* Tabs */}
-        <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 animate-slide-in-up" style={{ animationDelay: '120ms' }}>
-          {TABS.map(tab => {
-            const count = tabCount(tab.key)
-            const isActive = activeTab === tab.key
-            return (
-              <button
-                key={tab.key}
-                onClick={() => setActiveTab(tab.key)}
-                aria-pressed={isActive}
-                className={`flex-shrink-0 flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold border transition-all ${
-                  isActive
-                    ? 'bg-[#1a3569] border-[#1a3569] text-white shadow-gov'
-                    : 'bg-white border-gov-border text-[#5C6B7A] hover:border-[#1a3569] hover:text-[#1a3569]'
-                }`}
-              >
-                <span>{tab.icon}</span>
-                <span className="hidden sm:inline">{tab.label}</span>
-                <span className={`px-1.5 py-0.5 rounded-full text-xs font-bold ${
-                  isActive ? 'bg-white/20 text-white' : 'bg-[#F0F4F8] text-[#5C6B7A]'
-                }`}>
-                  {count}
-                </span>
-              </button>
-            )
-          })}
-        </div>
+            {/* Tabs */}
+            <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 animate-slide-in-up" style={{ animationDelay: '120ms' }}>
+              {TABS.map(tab => {
+                const isActive = activeTab === tab.key
+                return (
+                  <button
+                    key={tab.key}
+                    onClick={() => setActiveTab(tab.key)}
+                    aria-pressed={isActive}
+                    className={`flex-shrink-0 flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold border transition-all ${
+                      isActive
+                        ? 'bg-[#1a3569] border-[#1a3569] text-white shadow-gov'
+                        : 'bg-white border-gov-border text-[#5C6B7A] hover:border-[#1a3569] hover:text-[#1a3569]'
+                    }`}
+                  >
+                    <span>{tab.icon}</span>
+                    <span className="hidden sm:inline">{tab.label}</span>
+                    <span className={`px-1.5 py-0.5 rounded-full text-xs font-bold ${
+                      isActive ? 'bg-white/20 text-white' : 'bg-[#F0F4F8] text-[#5C6B7A]'
+                    }`}>
+                      {tabCount(tab.key)}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </>
+        )}
 
         {/* Scheme cards */}
         <div className="space-y-3">
@@ -175,30 +183,13 @@ export default function ResultsPage() {
           </div>
         )}
 
-        {/* Recommendation tip */}
-        <div className="bg-[#EEF2FF] border border-blue-200 rounded-lg p-5 flex items-start gap-4 animate-slide-in-up">
-          <span className="text-3xl">💡</span>
-          <div>
-            <p className="text-[#1a3569] font-bold text-sm">Suggested next step</p>
-            <p className="text-[#5C6B7A] text-xs mt-1 leading-relaxed">
-              {recommended.length > 0 && (
-                <>
-                  Based on your profile, start with{' '}
-                  <span className="text-[#1a3569] font-semibold">{recommended.join(' and ')}</span>.{' '}
-                </>
-              )}
-              Grey Zone schemes can often be unlocked by obtaining just one or two documents.
-            </p>
-          </div>
-        </div>
-
         {/* Action buttons */}
         <div className="flex flex-col sm:flex-row gap-3 pb-6">
           <button
             onClick={() => { resetWizard(); navigate('/wizard') }}
             className="gov-btn-secondary flex-1 py-3 rounded-md text-sm"
           >
-            ← Check Eligibility Again
+            ← Start Again
           </button>
           <button
             onClick={() => navigate('/')}

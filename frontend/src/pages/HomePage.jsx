@@ -137,7 +137,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-x-6 gap-y-1">
           <span className="font-semibold">🏠 Home</span>
           <a href="#categories" className="hover:underline opacity-90">Schemes</a>
-          <button onClick={handleCheckAll} className="hover:underline opacity-90">Check Eligibility</button>
+          <button onClick={handleCheckAll} className="hover:underline opacity-90">My Checklist</button>
           <a href="https://disabilityaffairs.gov.in" target="_blank" rel="noopener noreferrer" className="hover:underline opacity-90 hidden md:inline">DEPwD Portal</a>
           <a href="https://swavlambancard.gov.in" target="_blank" rel="noopener noreferrer" className="hover:underline opacity-90 hidden md:inline">UDID Card</a>
           <a href="https://scholarships.gov.in" target="_blank" rel="noopener noreferrer" className="hover:underline opacity-90 hidden md:inline">NSP Scholarships</a>
@@ -163,7 +163,7 @@ export default function HomePage() {
                 <span className="text-[#FF6600]">Made for You</span>
               </h2>
               <p className="text-white/80 text-base md:text-lg leading-relaxed mb-8 max-w-lg">
-                Instantly discover which disability schemes you qualify for. Enter your details once — get personalised eligibility results, document checklists, and application guidance.
+                Explore disability schemes, see which documents they list, and get guidance on preparing them. Always confirm who can apply on the official site.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3">
@@ -171,7 +171,7 @@ export default function HomePage() {
                   onClick={handleCheckAll}
                   className="gov-btn-saffron px-8 py-3.5 text-base rounded-md shadow-lg hover:scale-105 transition-transform"
                 >
-                  ✅ Check My Eligibility Now
+                  📋 Build My Scheme Checklist
                 </button>
                 <a
                   href="#categories"
@@ -221,7 +221,7 @@ export default function HomePage() {
           <div>
             <h2 className="gov-section-title">Scheme Categories</h2>
             <p className="text-gov-muted text-sm mt-1">
-              Select a category to view schemes, benefits, and eligibility details
+              Select a category to view schemes, benefits and listed documents
             </p>
           </div>
 
@@ -264,7 +264,7 @@ export default function HomePage() {
             {[
               { step: '01', icon: '📂', title: 'Choose Category', desc: 'Select a scheme category that matches your needs' },
               { step: '02', icon: '📝', title: 'Fill Your Details', desc: 'Enter age, income, disability details — takes 2 minutes' },
-              { step: '03', icon: '✅', title: 'Get Results', desc: 'See which schemes you qualify for, and which are within reach' },
+              { step: '03', icon: '✅', title: 'Get Results', desc: 'See schemes to check and the documents to prepare' },
               { step: '04', icon: '📄', title: 'Apply Online', desc: 'Get document checklist and direct links to apply' },
             ].map(item => (
               <div key={item.step} className="flex items-start gap-3">
@@ -289,13 +289,13 @@ export default function HomePage() {
             ♿ Ready to Find Your Schemes?
           </h2>
           <p className="text-white/90 text-base mb-6 max-w-xl mx-auto">
-            Takes less than 3 minutes. Discover all disability schemes you are eligible for — completely free.
+            Takes less than 3 minutes. Build a checklist of schemes to explore and documents to prepare — completely free.
           </p>
           <button
             onClick={handleCheckAll}
             className="bg-white text-[#FF6600] font-bold text-base px-10 py-4 rounded-md shadow-lg hover:shadow-xl hover:scale-105 transition-all"
           >
-            Start Eligibility Check →
+            Start My Checklist →
           </button>
         </div>
       </section>

@@ -123,13 +123,6 @@ export default function DocumentGuidancePanel({ docKey, onClose }) {
                 </div>
               )}
 
-              {/* Unlocks */}
-              {guidance.unlock_schemes?.length > 0 && (
-                <div className="px-4 py-4 rounded-xl bg-[#DCFCE7] border border-[#86efac] shadow-sm mt-4">
-                  <p className="text-[#166534] text-xs font-bold mb-1.5 uppercase tracking-wide">🔓 {t('unlocks')}:</p>
-                  <p className="text-[#15803d] font-semibold text-sm">{guidance.unlock_schemes[0]}</p>
-                </div>
-              )}
             </>
           ) : (
             <div className="bg-gray-50 border border-gray-200 rounded-xl p-8 text-center mt-6">

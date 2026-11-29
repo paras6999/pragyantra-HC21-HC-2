@@ -217,6 +217,7 @@
   },
   {
     "id": "ddrs",
+    "check_note": "The official pages we read describe this as a grant to NGOs. They show no way for individuals to apply.",
     "name": "Deendayal Disabled Rehabilitation Scheme (DDRS)",
     "category": "employment",
     "description": "The DDRS provides grants to NGOs/VOs to run projects for education, training, and rehabilitation of PwDs including vocational training centres, special schools, and self-employment programmes.",
@@ -239,6 +240,7 @@
   },
   {
     "id": "early_intervention",
+    "check_note": "We did not find a scheme with this name on the National Trust's list of schemes.",
     "name": "National Trust Home-Based Early Intervention",
     "category": "health",
     "description": "The National Trust provides home-based early intervention services for children with autism, cerebral palsy, intellectual disabilities, and multiple disabilities from birth to 10 years.",
@@ -389,6 +391,7 @@
   },
   {
     "id": "swavlamban_insurance",
+    "check_note": "We could not confirm that this scheme is still running. It may have been discontinued.",
     "name": "Swavlamban Disability Insurance",
     "category": "health",
     "description": "Group Medical Insurance Scheme for Persons with Disabilities, focusing on affordability for individuals not covered by Niramaya.",

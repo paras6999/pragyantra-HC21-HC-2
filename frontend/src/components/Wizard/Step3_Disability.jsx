@@ -100,12 +100,12 @@ export default function Step3_Disability({ onNext, onBack }) {
               value={pct}
               onChange={e => updateFormData({ disability_percent: e.target.value })}
               className="w-full cursor-pointer"
-              style={{ accentColor: pct >= 40 ? '#138808' : pct >= 35 ? '#FF6600' : '#dc2626' }}
+              style={{ accentColor: '#1a3569' }}
               aria-label={t('disability_percent_label')}
             />
             <div className="flex justify-between text-xs text-[#5C6B7A]">
               <span>1%</span>
-              <span className={`font-black text-lg ${pct >= 40 ? 'text-[#138808]' : pct >= 35 ? 'text-[#FF6600]' : 'text-red-600'}`}>
+              <span className="font-black text-lg text-[#1a3569]">
                 {pct}%
               </span>
               <span>100%</span>
@@ -124,25 +124,9 @@ export default function Step3_Disability({ onNext, onBack }) {
             <span className="text-[#5C6B7A] text-sm font-bold">%</span>
           </div>
 
-          {/* Warnings */}
-          {pct > 0 && pct < 35 && (
-            <div className="flex items-start gap-2 px-4 py-3 rounded-lg bg-red-50 border border-red-200">
-              <span>⚠️</span>
-              <p className="text-red-700 text-sm">Disability below 35% makes all schemes ineligible. Please recheck your certificate.</p>
-            </div>
-          )}
-          {pct >= 35 && pct < 40 && (
-            <div className="flex items-start gap-2 px-4 py-3 rounded-lg bg-orange-50 border border-orange-200">
-              <span>⚠️</span>
-              <p className="text-orange-700 text-sm">{t('below_40_warning')}</p>
-            </div>
-          )}
-          {pct >= 40 && (
-            <div className="flex items-start gap-2 px-4 py-3 rounded-lg bg-green-50 border border-green-200">
-              <span>✅</span>
-              <p className="text-green-800 text-sm">At <strong>{pct}%</strong> you qualify for the majority of PwD government schemes.</p>
-            </div>
-          )}
+          <p className="px-4 py-3 rounded-lg bg-blue-50 border border-blue-200 text-[#1a3569] text-sm">
+            {t('pct_note')}
+          </p>
         </div>
       )}
 

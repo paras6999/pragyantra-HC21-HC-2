@@ -114,7 +114,7 @@ export default function WizardPage() {
               ♿
             </div>
             <span className="text-white font-bold text-sm hidden sm:block">
-              {t('app_name')} — Eligibility Wizard
+              {t('app_name')} — Scheme Checklist
             </span>
           </button>
 
@@ -128,7 +128,7 @@ export default function WizardPage() {
         <div className="max-w-4xl mx-auto flex items-center gap-2">
           <button onClick={() => navigate('/')} className="hover:underline opacity-90">Home</button>
           <span>›</span>
-          <span className="font-semibold">Eligibility Check — Step {currentStep} of {TOTAL_STEPS}</span>
+          <span className="font-semibold">Scheme Checklist — Step {currentStep} of {TOTAL_STEPS}</span>
         </div>
       </div>
 
